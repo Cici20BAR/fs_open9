@@ -1,0 +1,25 @@
+### 1. Caz valid (200 OK)
+POST http://localhost:3000/exercises
+Content-Type: application/json
+
+{
+  "daily_exercises": [1, 0, 2, 0, 3, 0, 2.5],
+  "target": 2.5
+}
+
+### 2. Parametri lipsă (400 - parameters missing)
+POST http://localhost:3000/exercises
+Content-Type: application/json
+
+{
+  "daily_exercises": [1, 0, 2]
+}
+
+### 3. Parametri invalizi (400 - malformatted parameters)
+POST http://localhost:3000/exercises
+Content-Type: application/json
+
+{
+  "daily_exercises": [1, "doi", 3],
+  "target": 2.5
+}
