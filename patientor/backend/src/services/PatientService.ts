@@ -17,7 +17,7 @@ const addPatient = (patient: NewPatient): Patient => {
 };
 const findPatientById = (id: string): Patient | undefined => {
     return patientdata.find((patient) => patient.id === id);
-}
+};
 const addEntry=(patientId:string,entry:EntryWithoutId):Entry|undefined=>{
     const newEntry={
         id:uuid(),
@@ -25,13 +25,13 @@ const addEntry=(patientId:string,entry:EntryWithoutId):Entry|undefined=>{
     };
     const patient = patientdata.find((p) => p.id === patientId);
     if(patient){
-        patient.entries.push(newEntry)
+        patient.entries.push(newEntry);
 
     }else{  
         return undefined;
     }
     return newEntry;
-}
+};
 export default {
     getPatients,
     addPatient,

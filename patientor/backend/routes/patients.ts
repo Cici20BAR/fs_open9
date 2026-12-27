@@ -29,14 +29,14 @@ router.get('/:id', (req, res) => {
 router.post('/:id/entries',(req,res)=>{
   const passed=newEntrySchema.safeParse(req.body);
   if(!passed.success){
-    res.status(400).json({error:passed.error.issues})
+    res.status(400).json({error:passed.error.issues});
     return;
   }
   const addEntry=patientService.addEntry(req.params.id,passed.data);
   if(!addEntry){
-    res.status(404).json({error:"Patient not found"})
+    res.status(404).json({error:"Patient not found"});
     return;
   }
   res.json(addEntry);
-})
+});
 export default router;
