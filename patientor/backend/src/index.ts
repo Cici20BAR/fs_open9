@@ -14,7 +14,7 @@ app.use((_req, res, next) => {
 
 app.use('/api/diagnoses', diagnoseRouter);
 app.use('/api/patients', patientsRouter);
-
+app.use('/api/patients/:id', patientsRouter);
 const PORT = 3001;
 
 app.get('/ping', (_req, res) => {

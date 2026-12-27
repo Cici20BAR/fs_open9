@@ -1,6 +1,6 @@
 import express from 'express';
 import patientService from '../src/services/PatientService.ts';
-import { newPatientSchema } from '../src/utils.ts';
+import { newEntrySchema, newPatientSchema } from '../src/utils.ts';
 
 const router = express.Router();
 
@@ -18,4 +18,25 @@ router.post('/', (req, res) => {
   const newPatient = patientService.addPatient(parsed.data);
   res.json(newPatient);
 });
+router.get('/:id', (req, res) => {
+  const patient = patientService.findPatientById(req.params.id);
+  if (!patient) {
+    res.status(404).json({ error: 'Patient not found.' });
+    return;
+  }
+  res.json(patient);
+});
+router.post('/:id/entries',(req,res)=>{
+  const passed=newEntrySchema.safeParse(req.body);
+  if(!passed.success){
+    res.status(400).json({error:passed.error.issues})
+    return;
+  }
+  const addEntry=patientService.addEntry(req.params.id,passed.data);
+  if(!addEntry){
+    res.status(404).json({error:"Patient not found"})
+    return;
+  }
+  res.json(addEntry);
+})
 export default router;
